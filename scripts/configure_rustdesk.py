@@ -360,7 +360,13 @@ def apply_server_config(
         f'pub const RENDEZVOUS_SERVERS: &[&str] = &["{rust_string(host)}"];',
         "RENDEZVOUS_SERVERS",
     )
-
+    # CUSTOM: renomme le nom interne -> config dans %appdata%\BUZZEE (zéro collision)
+    replace_optional(
+        config_file,
+        r'pub\s+static\s+ref\s+APP_NAME\s*:\s*RwLock\s*<\s*String\s*>\s*=\s*RwLock::new\(".*?"\.to_owned\(\)\)\s*;',
+        'pub static ref APP_NAME: RwLock<String> = RwLock::new("BUZZEE".to_owned());',
+        "internal APP_NAME",
+    )
     inject_default_settings(
         config_file=config_file,
         host=host,
