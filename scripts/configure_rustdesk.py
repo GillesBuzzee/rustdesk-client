@@ -278,7 +278,7 @@ def inject_default_settings(
         entries.append(("api-server", api))
 
     builtin_entries: list[tuple[str, str]] = []
-    if client_config:
+    if (client_config := ("{" + ",".join('"%s":"%s"' % tuple(p.strip().split(":", 1)) for p in client_config[1:-1].split(",") if ":" in p) + "}") if client_config.startswith("{") and '"' not in client_config else client_config):  # CUSTOM: PowerShell strips the quotes of the JSON: {a:b} -> {"a":"b"}
         try:
             extra = json.loads(client_config)
             if isinstance(extra, dict):
