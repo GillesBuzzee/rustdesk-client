@@ -367,6 +367,13 @@ def apply_server_config(
         'pub static ref APP_NAME: RwLock<String> = RwLock::new("BUZZEE".to_owned());',
         "internal APP_NAME",
     )
+    # CUSTOM: NASM 3.x refusé par aom 3.12.1 -> compiler aom sans assembleur
+    replace_optional(
+        source_dir / "res" / "vcpkg" / "aom" / "portfile.cmake",
+        r'set\(aom_target_cpu ""\)',
+        'set(aom_target_cpu "-DAOM_TARGET_CPU=generic")',
+        "aom generic CPU (NASM 3 workaround)",
+    )
     inject_default_settings(
         config_file=config_file,
         host=host,
